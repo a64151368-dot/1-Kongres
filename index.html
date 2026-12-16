@@ -379,6 +379,177 @@ footer nav a:hover{background:var(--sun)}
 @media (max-width:700px){.wf-row{grid-template-columns:1fr 1fr;row-gap:14px}.wf-y:nth-child(2)::after{display:none}.wf-y::after{display:none}.wf{max-width:190px}.wf-foot .wf-src{margin-left:0}}
 @media (max-width:600px){.s3-facts{grid-template-columns:1fr}.s3-take{grid-template-columns:1fr;gap:6px}.kid-row{grid-template-columns:54px minmax(0,1fr) 32px;gap:6px;padding:6px}.kid-y b{font-size:13px}.kid-y small{font-size:10px}.kid-n{min-width:28px;height:28px;font-size:14px}.sbx-row{grid-template-columns:58px minmax(0,1fr)}.sbx-y{font-size:12.5px}.lv-key li{font-size:13px;padding:5px 12px 5px 6px}}
 @media (max-width:520px){#s03 .mbtn{padding:6px 7px 6px 12px}#s03 details:not([open]) .mbtn .o{display:inline!important}#s03 details[open] .mbtn .c{display:inline!important}#s03 summary{font-size:15.5px}}
+:root{--jr-cover:#8A2F4B;--jr-cover-2:#662038;--jr-ink:#8A2F4B;--jr-desk:#F0DDD0}
+.j-h h3 em{font-style:normal;color:var(--jr-ink)}
+/* ═══ КЛАСНИЙ ЖУРНАЛ: дослідження, яке можна погортати ═══ */
+.jr-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(24px,5vw,64px);align-items:center}
+.jr-say{display:grid;gap:14px;max-width:60ch}
+.jr-say p{font-size:clamp(17.5px,1.8vw,19.5px);line-height:1.6;color:var(--text)}
+.jr-say p b{color:var(--ink);font-weight:800}
+.jr-open{--w:250px;font:inherit;color:inherit;background:none;border:0;padding:10px 12px 4px;cursor:pointer;display:grid;gap:18px;justify-items:center;text-align:center}
+.jr-mini{position:relative;width:var(--w);aspect-ratio:16/15;transform:rotate(-3deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.jr-mini>*{position:absolute;inset:0;border-radius:5px 12px 12px 5px}
+.jr-mini .m-back{background:var(--jr-cover-2);transform:translate(7px,6px);box-shadow:0 22px 34px -18px rgba(40,30,30,.6)}
+.jr-mini .m-paper{background:repeating-linear-gradient(90deg,#fffdf5 0 2px,#e6dcc6 2px 3px);transform:translate(4px,3px)}
+.jr-mini .m-front{background:linear-gradient(90deg,rgba(0,0,0,.28) 0 14px,rgba(255,255,255,.14) 14px 16px,transparent 16px),var(--jr-cover);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;padding:0 16px 0 32px}
+.jr-mini .m-lab{display:grid;gap:3px;width:100%;background:#FFFDF4;border-radius:5px;padding:14px 8px 12px;color:#2b2b33}
+.jr-mini .m-lab b{font-weight:900;font-size:19px;line-height:1.1}
+.jr-mini .m-lab i{font-family:var(--hand);font-style:normal;font-weight:700;font-size:21px;line-height:1.1;color:var(--jr-ink)}
+.jr-open:hover .jr-mini{transform:rotate(0)}
+.jr-open:hover .m-front{transform:perspective(900px) rotateY(-24deg)}
+.jr-cta{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:var(--jr-cover);color:#fff;font-weight:800;font-size:16.5px;line-height:1.2;box-shadow:var(--shadow-sm)}
+.jr-open:hover .jr-cta{background:var(--jr-cover-2)}
+@media(max-width:760px){.jr-intro{grid-template-columns:1fr}.jr-open{justify-self:center;--w:220px}}
+
+html.jr-lock{overflow:hidden}
+dialog.jr{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden}
+dialog.jr::backdrop{background:var(--jr-desk)}
+.jr-in{width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:radial-gradient(90% 80% at 50% 45%,rgba(255,255,255,.55),transparent 75%),var(--jr-desk)}
+.jr-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))}
+.jr-bar>div{display:flex;gap:8px;align-items:center}
+.jr-bar>div:last-child{justify-content:flex-end}
+.jr-bar button{font:800 14px/1 var(--round);color:var(--ink);background:#fff;border:0;border-radius:999px;height:40px;min-width:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-sm)}
+.jr-bar button:hover:not(:disabled){background:var(--jr-cover);color:#fff}
+.jr-bar button:disabled{opacity:.4;cursor:default}
+.jr-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jr-bar button[hidden]{display:none}
+.jr-num{min-width:122px;text-align:center;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.jr-stage{position:relative;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.jr-book{position:absolute;left:50%;top:50%;width:calc(var(--pw)*2);height:var(--ph);transform:translate(-50%,-50%) scale(var(--s,1)) translateX(var(--shift,0px));transition:transform .7s cubic-bezier(.45,.05,.25,1)}
+.jr-board{position:absolute;top:-9px;bottom:-9px;width:calc(50% + 10px);background:var(--jr-cover-2);box-shadow:0 30px 50px -26px rgba(40,30,30,.65);transition:opacity .25s}
+.jr-board.l{left:-10px;border-radius:14px 0 0 14px}.jr-board.r{right:-10px;border-radius:0 14px 14px 0}
+.jr-book.at-start .jr-board.l,.jr-book.at-end .jr-board.r{opacity:0}
+.jr-tabs{position:absolute;left:calc(100% + 6px);top:26px;bottom:26px;display:flex;flex-direction:column;gap:6px;transition:opacity .25s}
+.jr-book.at-end .jr-tabs{opacity:0;pointer-events:none}
+.jr-tabs button{flex:1;min-height:0;width:36px;border:0;border-radius:0 12px 12px 0;background:var(--c);color:#26262c;font:800 13.5px/1 var(--round);writing-mode:vertical-rl;cursor:pointer;padding:4px 0;transition:width .2s}
+.jr-tabs button:hover,.jr-tabs button.on{width:46px}
+.pg{position:absolute;top:0;width:var(--pw);height:var(--ph);background:#FFFEF9;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden;transition:transform .8s cubic-bezier(.45,.05,.25,1),opacity .4s;overflow:hidden;cursor:pointer}
+.pg.vis{visibility:visible}
+.pg.r{left:50%;transform-origin:left center;border-radius:0 8px 8px 0}
+.pg.l{left:0;transform-origin:right center;border-radius:8px 0 0 8px}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.r::after{background:linear-gradient(90deg,rgba(70,50,30,.2),rgba(70,50,30,.04) 5%,transparent 12%)}
+.pg.l::after{background:linear-gradient(270deg,rgba(70,50,30,.2),rgba(70,50,30,.04) 5%,transparent 12%)}
+.j-p{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:26px 34px 14px;color:#39393f;font-size:17px;line-height:1.45}
+.pg.r .j-p{padding-left:44px}.pg.l .j-p{padding-right:44px}
+.j-h{display:grid;gap:3px;padding-bottom:10px;border-bottom:2px solid #D98A86}
+.j-h h3{font-size:27px;line-height:1.12;color:#26262c}
+.j-h p{font-size:15.5px;line-height:1.35;color:#62626b}
+.j-b{container-type:inline-size;display:grid;align-content:start;gap:20px;min-height:0;padding-top:10px}
+.j-b.top{padding-top:0;gap:12px}
+.j-f{font-size:13.5px;font-weight:800;color:#73737c}
+.pg.r .j-f{text-align:right}
+.j-b p{color:inherit}.j-sm{font-size:15px;line-height:1.45;color:#5b5b64!important}
+/* обкладинка */
+.j-cov{height:100%;display:grid;place-items:center;padding:40px 46px 40px 74px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.3) 0 30px,rgba(255,255,255,.16) 30px 33px,transparent 33px),var(--jr-cover)}
+.pg.l .j-cov{padding:40px 74px 40px 46px;background:linear-gradient(270deg,rgba(0,0,0,.3) 0 30px,rgba(255,255,255,.16) 30px 33px,transparent 33px),var(--jr-cover)}
+.j-lab{width:100%;max-width:450px;background:#FFFDF4;color:#2b2b33;border-radius:10px;padding:34px 34px 30px;display:grid;gap:20px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.j-lab h3{font-size:43px;line-height:1.02;text-align:center;color:#26262c}
+.j-lab dl{margin:0;display:grid;gap:8px}
+.j-lab dl div{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:10px;border-bottom:1.5px solid #C9C2B2}
+.j-lab dt{font-size:15px;font-weight:700;color:#62626b}
+.j-lab dd{margin:0;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.15;color:var(--jr-ink)}
+.j-tap{justify-self:center;font-size:15px;font-weight:800;color:#62626b}
+.j-end{text-align:center;display:grid;gap:16px;justify-items:center}
+.j-end p{font-family:var(--hand);font-weight:700;font-size:36px;line-height:1.1;color:#fff}
+.j-end button{font:800 16px/1 var(--round);border:0;border-radius:999px;background:#fff;color:#26262c;padding:14px 22px;cursor:pointer}
+/* зміст */
+.j-toc{list-style:none;margin:0;padding:0}
+.j-toc button{width:100%;display:flex;align-items:baseline;gap:10px;background:none;border:0;border-bottom:1px solid #C5D6E6;padding:11px 4px;font:700 18px/1.3 var(--round);color:#26262c;text-align:left;cursor:pointer}
+.j-toc button:hover{background:#EFF5FA}
+.j-toc b{margin-left:auto;font-family:var(--hand);font-size:24px;line-height:1;color:var(--jr-ink)}
+/* таблиці журналу */
+.j-t{width:100%;min-width:0;background:none;border-collapse:collapse;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums}
+.j-t th,.j-t td{white-space:normal;text-transform:none;letter-spacing:0;position:static;background:none}
+.j-t th{font-size:13.5px;font-weight:800;color:#5b5b64;text-align:left;vertical-align:bottom;padding:0 8px 6px;border-bottom:2px solid #8FB0CC}
+.j-t td{padding:4px 8px;border-bottom:1px solid #C5D6E6}
+.j-t th+th,.j-t td+td{border-left:1px solid #C5D6E6}
+.j-t .n{text-align:center}
+.j-t .w{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:#2C4C9A}
+.j-t .up{color:#1B7A52;font-weight:900}.j-t .dn{color:#BE3A1C;font-weight:900}
+.j-t tr.yr td{font-weight:900;font-size:15px;color:var(--jr-ink);background:#F4F1E6;padding:4px 8px}
+.j-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.j-t.tight{font-size:15px}.j-t.tight td{padding:1.5px 8px}.j-t.tight tr.yr td{padding:2px 8px}
+/* великі числа й смуги */
+.j-big{font-weight:900;font-size:68px;line-height:1;color:var(--jr-ink)!important;letter-spacing:-.02em}
+.j-big small{font-size:20px;letter-spacing:0;color:#26262c;display:block;margin-top:8px;line-height:1.3;font-weight:800}
+.j-ba{display:grid;gap:8px}
+.j-ba>b{font-size:17px;color:#26262c}
+.j-ln{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:15px}
+.j-ln>i{height:20px;border-radius:0 6px 6px 0;background:#EEE9DA;position:relative;overflow:hidden;display:block}
+.j-ln>i>u{position:absolute;inset:0 auto 0 0;background:var(--c,#8FB0CC)}
+.j-ln em{white-space:nowrap;font-style:normal;font-weight:900;font-size:18px;color:#26262c}
+.j-note+.j-hand,p+.j-hand{margin-top:8px}
+.j-way{list-style:none;margin:0;padding:0;counter-reset:w;display:grid}
+.j-way li{counter-increment:w;position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;padding-bottom:20px}
+.j-way li::before{content:counter(w);grid-row:1/span 3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--jr-ink);color:#fff;z-index:1}
+.j-way li:not(:last-child)::after{content:"";position:absolute;left:20px;top:42px;bottom:0;border-left:2px dashed #B9B29F}
+.j-way li:last-child{padding-bottom:0}
+.j-way b{font-size:19px;font-weight:900;line-height:1.25;color:#26262c}.j-way span{font-size:15.5px;color:#5b5b64}
+.j-way .d{font-weight:800;color:var(--jr-ink)}
+.j-dots{display:grid;grid-template-columns:repeat(9,40px);gap:8px}
+.j-dots i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:17px;color:#fff}
+.j-dots .a{background:#1B7A52}.j-dots .b{background:#C4472A}.j-dots .c{border:2px dashed #A79F8B}
+.j-li{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.j-li li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.j-li li::before{content:"";width:16px;height:16px;border-radius:50%;margin-top:5px;background:var(--c);border:var(--b,0)}
+.j-err{border-bottom:1px solid #C5D6E6;padding-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
+.j-err:last-of-type{border:0;padding-bottom:0}
+.j-err b{font-size:18px;font-weight:900;line-height:1.25;color:#26262c}
+.j-err em{font-family:var(--hand);font-style:normal;font-weight:700;font-size:29px;line-height:1;color:#2C4C9A;white-space:nowrap}
+.j-err p{grid-column:1/-1;font-size:16px;line-height:1.4}.j-err p span{font-weight:800;color:#26262c}
+.j-tk{display:grid;gap:0}
+.j-tk>div{display:grid;grid-template-columns:minmax(0,1fr) 190px 72px;gap:14px;align-items:center;border-bottom:1px solid #C5D6E6;padding:10px 2px;font-size:16px;font-weight:600;line-height:1.25}
+.j-tk em{font-style:normal;font-weight:900;text-align:right;white-space:nowrap}
+.j-tr{position:relative;height:18px;margin:0 8px;background:linear-gradient(#DAD3C0,#DAD3C0) 0 8px/100% 2px no-repeat}
+.j-tr u{position:absolute;top:6px;height:6px;background:#1B7A52;opacity:.4}
+.j-tr i{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#1B7A52}
+.j-tr i.s{background:#fff;border:2.5px solid #7E9C8B}
+.dn .j-tr u,.dn .j-tr i:not(.s){background:#C4472A}
+.j-note{font-size:18px;line-height:1.55}.j-note b{color:#26262c}
+.j-hand{font-family:var(--hand);font-weight:700;font-size:32px;line-height:1.12;color:var(--jr-ink)!important}
+/* рівні */
+.h{--l:#169C7C}.s{--l:#7FD9BC}.m{--l:#FFC83D}.i{--l:#F0567A}.u{--l:#CFC9BC}
+.j-wfs{display:grid;gap:14px;justify-items:center}
+.j-wf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,370px)}
+.j-wf i,.j-key i,.j-kid i{background:var(--l);border-radius:5px;aspect-ratio:1;display:block}
+.j-key{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.j-key li{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:700;color:#26262c}.j-key i{width:28px}
+.j-mini{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:center;font-size:15.5px;font-weight:700;color:#26262c}
+.j-mini span{display:inline-flex;gap:7px;align-items:center}.j-mini i{width:14px;height:14px;border-radius:4px;background:var(--l)}
+.j-fx{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px solid #C5D6E6}
+.j-fx:last-child{border:0;padding:0}
+.j-fx>b{font-size:46px;font-weight:900;line-height:1;white-space:nowrap;color:var(--c)}
+.j-fx span{font-size:19px;font-weight:800;line-height:1.3;color:#26262c}.j-fx small{display:block;font-size:16px;font-weight:600;color:#5b5b64}
+.j-kid{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;align-items:center}
+.j-kid>b{font-size:17px;line-height:1.2;color:#26262c}.j-kid small{display:block;font-size:13.5px;font-weight:700;color:#62626b}
+.j-kid>div{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}.j-kid i{border-radius:50%}
+@container (max-width:430px){
+ .j-two{grid-template-columns:1fr;gap:0}.j-big{font-size:54px}.j-dots{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .j-tk>div{grid-template-columns:minmax(0,1fr) auto}.j-tr{grid-column:1/-1;grid-row:2}
+ .j-fx{grid-template-columns:1fr;gap:6px}.j-kid{grid-template-columns:1fr;gap:6px}.j-kid>div{grid-template-columns:repeat(9,minmax(0,1fr));max-width:270px}
+ .j-kid small{display:inline;margin-left:6px}.j-t,.j-t.tight{font-size:13.5px}.j-t th{font-size:11.5px}.j-t td.j-sm{font-size:12px}.j-t .w{font-size:20px}.j-t td,.j-t th,.j-t.tight td{padding-left:3px;padding-right:3px}
+ .j-ln{grid-template-columns:78px minmax(0,1fr) 66px;gap:8px}
+}
+/* одна сторінка: телефон або вузьке вікно */
+.jr-book.solo{width:var(--pw)}
+.solo .jr-tabs{display:none}
+.solo .pg{left:0;transform-origin:left center;border-radius:8px;overflow:auto;overscroll-behavior:contain;cursor:auto}
+.solo .pg::after{display:none}
+.solo .jr-board.l{display:none}.solo .jr-board.r{left:-3px;right:-5px;top:-3px;bottom:-5px;width:auto;border-radius:10px;opacity:1!important}
+.solo .pg .j-p{grid-template-rows:auto 1fr auto;height:auto;min-height:100%;padding:20px 18px 12px}
+.solo .pg .j-cov{padding:24px 20px 24px 46px}
+.solo .pg.l .j-cov{padding:24px 46px 24px 20px}.solo .j-end p{font-size:29px}
+.solo .j-lab{padding:26px 18px 22px}.solo .j-lab h3{font-size:34px}.solo .j-lab dl div{grid-template-columns:74px minmax(0,1fr)}.solo .j-lab dd{font-size:24px}
+@media(max-width:760px){.jr-bar{gap:4px;padding-left:8px;padding-right:8px}.jr-bar>div{gap:4px}.jr-bar button{padding:0;width:42px;height:42px}.jr-bar button span{display:none}.jr-num{min-width:76px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pg,.jr-book{transition:none!important}}
+@media print{
+ html.jr-lock{overflow:visible}.jr-open,.jr-bar,.jr-tabs,.jr-board{display:none!important}
+ dialog.jr{display:block!important;position:static;height:auto;overflow:visible}
+ .jr-in,.jr-stage,.jr-book{display:block;position:static!important;width:auto!important;height:auto!important;transform:none!important;overflow:visible;background:none}
+ .pg{position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;height:auto!important;break-inside:avoid}
+ .pg .j-p{height:auto;padding:14px 0!important}.pg.cov{display:none}
+}
 </style>
 </head>
 <body>
@@ -413,7 +584,7 @@ footer nav a:hover{background:var(--sun)}
 <section class="letter" aria-label="Вступ">
   <div class="wrap">
     <div class="sig"><span class="kick">Слово автора</span><b>Алла Сіянко</b><span>вчитель фізики та математики, Вищетарасівський ліцей</span></div>
-    <p class="lead">Я тьютор проєкту «Освітній Суп». У червні 2024 року я була на Першому конгресі тьюторів у Києві, де підбивали підсумки дворічної роботи над подоланням освітніх втрат. Тьюторські методики та діагностичні інструменти змінили те, як я планую уроки і працюю з учнями, яким потрібно більше часу й підтримки. Нижче коротко про подію, про те, з чого я почала в ліцеї, і про цифри моїх класів.</p>
+    <p class="lead">Я тьютор проєкту «Освітній Суп». У червні 2024 року я була на Першому конгресі тьюторів у Києві, де підбивали підсумки дворічної роботи над подоланням освітніх втрат. Тьюторські методики та діагностичні інструменти змінили те, як я планую уроки і працюю з учнями, яким потрібно більше часу й підтримки. Нижче коротко про подію, про те, з чого я почала в ліцеї, і про те, що змінилося в моїх класах.</p>
   </div>
 </section>
 
@@ -492,74 +663,15 @@ footer nav a:hover{background:var(--sun)}
 </section>
 
 <section id="s03">
-    <div class="sh"><span class="no">03</span><h2>Що показують <em>мої класи</em></h2><span class="kick">2022–23 · 2023–24 · 2024–25 · 2025–26</span></div>
-
-  <ul class="lv-key" aria-label="Кольори рівнів">
-    <li><i class="h"></i>Високий</li><li><i class="s"></i>Достатній</li><li><i class="m"></i>Середній</li><li><i class="i"></i>Початковий</li>
-  </ul>
-
-  <div class="chart wf-card">
-    <h3>З кожних <em>100 оцінок</em></h3>
-    <div class="wf-row"><figure class="wf-y start"><figcaption>2022–23<span class="wf-tag">старт</span></figcaption><div class="wf" role="img" aria-label="2022–23, з 100 оцінок: Високий 3; Достатній 22; Середній 33; Початковий 42"><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i></div><div class="wf-sum"><span class="g"><b>25</b></span><span class="r"><b>42</b></span></div></figure><figure class="wf-y"><figcaption>2023–24</figcaption><div class="wf" role="img" aria-label="2023–24, з 100 оцінок: Високий 11; Достатній 26; Середній 60; Початковий 1; без оцінки 2"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="u"></i><i class="u"></i></div><div class="wf-sum"><span class="g"><b>37</b></span><span class="r"><b>1</b></span></div></figure><figure class="wf-y"><figcaption>2024–25</figcaption><div class="wf" role="img" aria-label="2024–25, з 100 оцінок: Високий 15; Достатній 43; Середній 42"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><div class="wf-sum"><span class="g"><b>58</b></span><span class="r zero"><b>0</b></span></div></figure><figure class="wf-y now"><figcaption>2025–26<span class="wf-tag">зараз</span></figcaption><div class="wf" role="img" aria-label="2025–26, з 100 оцінок: Високий 12; Достатній 23; Середній 64; без оцінки 1"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div><div class="wf-sum"><span class="g"><b>35</b></span><span class="r zero"><b>0</b></span></div></figure></div>
-    <div class="wf-foot"><span><i class="g"></i>високий + достатній</span><span><i class="r"></i>початковий</span><span class="wf-src">усього оцінювань: 67 · 98 · 130 · 110</span></div>
-  </div>
-
-  <div class="s3-facts">
-    <div class="fx fx-r"><span class="fx-n">42<i>→</i>0</span><span class="fx-t">червоних клітинок<small>третій рік — жодної</small></span></div>
-    <div class="fx fx-g"><span class="fx-n">3<i>→</i>12</span><span class="fx-t">темно-зелених<small>високих оцінок у 4 рази більше</small></span></div>
-    <div class="fx fx-y"><span class="fx-n">64</span><span class="fx-t">жовтих — наш резерв<small>наступний крок: із середнього в достатній</small></span></div>
-  </div>
-
-  <div class="s3-pair">
-    <div class="chart kid-card">
-      <h3>Один клас — <em>18 учнів</em></h3>
-      <p class="kid-sub">Фізика, клас 7-А → 10-А. Кожен кружечок — один учень.</p>
-      <div class="kid-grid"><div class="kid-row"><span class="kid-y"><b>7 клас</b><small>2022–23</small></span><div class="kids" role="img" aria-label="7 клас, 18 учнів: Достатній 3; Середній 6; Початковий 9"><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i></div><span class="kid-n">3</span></div><div class="kid-row"><span class="kid-y"><b>8 клас</b><small>2023–24</small></span><div class="kids" role="img" aria-label="8 клас, 18 учнів: Високий 1; Достатній 4; Середній 12; без оцінки 1"><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div><span class="kid-n">5</span></div><div class="kid-row best"><span class="kid-y"><b>9 клас</b><small>2024–25</small></span><div class="kids" role="img" aria-label="9 клас, 18 учнів: Високий 4; Достатній 7; Середній 7"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span class="kid-n">11</span></div><div class="kid-row"><span class="kid-y"><b>10 клас</b><small>2025–26</small></span><div class="kids" role="img" aria-label="10 клас, 18 учнів: Високий 1; Достатній 4; Середній 12; без оцінки 1"><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div><span class="kid-n">5</span></div></div>
-      <p class="kid-note"><span class="kid-n">11</span>&nbsp;— скільки учнів мали високий або достатній рівень (у 7 класі — лише 3)</p>
+  <div class="sh"><span class="no">03</span><h2>Що показують <em>мої класи</em></h2><span class="kick">Спостереження за чотири навчальні роки</span></div>
+  <div class="jr-intro">
+    <div class="jr-say">
+      <p>Чотири навчальні роки, з 2022 по 2026, я порівнюю рівні навчальних досягнень у класах, де викладаю фізику й математику.</p>
+      <p><b>Два роки поспіль у цих класах немає жодної оцінки початкового рівня.</b> На старті таких була понад третина.</p>
+      <p>Позитивні зміни — результат регулярної діагностики освітніх втрат і вчасного моніторингу. У 2025–26 високих і достатніх оцінок стало менше, ніж роком раніше, тому наступний крок — діагностика на початку кожного переходу, у 8 і 10 класі.</p>
+      <p>Рівні за роками, окремі класи й предмети можна переглянути в журналі.</p>
     </div>
-    <div class="chart sbx-card">
-      <h3>Високий + достатній <em>по предметах</em></h3>
-      <ul class="sbx-leg"><li><i class="phys"></i>Фізика</li><li><i class="math"></i>Математика</li></ul>
-      <div class="sbx"><div class="sbx-row"><span class="sbx-y">2022–23</span><div class="sbx-b"><div class="bx phys"><span style="width:16.7%"></span><b>16,7%</b></div><div class="bx math"><span style="width:28.6%"></span><b>28,6%</b></div></div></div><div class="sbx-row"><span class="sbx-y">2023–24</span><div class="sbx-b"><div class="bx phys"><span style="width:35.7%"></span><b>35,7%</b></div><div class="bx math"><span style="width:37.1%"></span><b>37,1%</b></div></div></div><div class="sbx-row"><span class="sbx-y">2024–25</span><div class="sbx-b"><div class="bx phys"><span style="width:73.8%"></span><b>73,8%</b></div><div class="bx math"><span style="width:43.5%"></span><b>43,5%</b></div></div></div><div class="sbx-row"><span class="sbx-y">2025–26</span><div class="sbx-b"><div class="bx phys"><span style="width:37.7%"></span><b>37,7%</b></div><div class="bx math"><span style="width:27.3%"></span><b>27,3%</b></div></div></div></div>
-      <p class="cnote">Пік — 2024–25. У 2025–26 класи перейшли на новий етап (10-А, 8-А, 8-Б), але на початковий рівень не опустився ніхто.</p>
-    </div>
-  </div>
-
-  <div class="s3-take">
-    <span class="tk">Висновок</span>
-    <p><b>Позитивні зміни — результат регулярної діагностики освітніх втрат і вчасного моніторингу.</b> Я ще на старті бачу навчальні потреби кожного, адаптую навчання під конкретний клас — і жоден учень не губиться. Наступний крок: діагностика на початку кожного переходу, у 8 і 10 класі.</p>
-  </div>
-
-  <div class="s3-acc">
-  <details class="tbl">
-    <summary>Цифри по класу 7-А → 10-А: фізика, алгебра, геометрія<span class="mbtn"><span class="o">Розгорнути</span><span class="c">Згорнути</span><i aria-hidden="true">+</i></span></summary>
-    <div class="cohort in">
-    <p class="sub">18 учнів. Зверху частка високого й достатнього рівня, знизу частка початкового. На старті з фізики половина класу (9 з 18) була на початковому рівні; у 9 класі високий і достатній мали 61,1% — майже вчетверо більше. У 10 класі я викладаю лише фізику.</p>
-    <div class="ctab c4">
-      <span class="h"></span><span class="h">7-А · 2022–23</span><span class="h">8-А · 2023–24</span><span class="h">9-А · 2024–25</span><span class="h">10-А · 2025–26</span>
-      <span class="subj">Фізика</span><div class="cell bad"><span class="v">16,7%</span><span class="sm">початковий 50,0%</span></div><div class="cell zero"><span class="v">27,8%</span><span class="sm">початковий 0%</span></div><div class="cell best"><span class="v">61,1%</span><span class="sm">початковий 0%</span></div><div class="cell zero"><span class="v">27,8%</span><span class="sm">початковий 0%</span></div>
-      <span class="subj">Алгебра</span><div class="cell bad"><span class="v">22,2%</span><span class="sm">початковий 55,6%</span></div><div class="cell zero"><span class="v">27,8%</span><span class="sm">початковий 0%</span></div><div class="cell best"><span class="v">38,9%</span><span class="sm">початковий 0%</span></div><div class="cell na"><span class="sm">не викладаю</span></div>
-      <span class="subj">Геометрія</span><div class="cell bad"><span class="v">22,2%</span><span class="sm">початковий 50,0%</span></div><div class="cell zero"><span class="v">22,2%</span><span class="sm">початковий 0%</span></div><div class="cell best"><span class="v">38,9%</span><span class="sm">початковий 0%</span></div><div class="cell na"><span class="sm">не викладаю</span></div>
-    </div>
-    </div>
-  </details>
-
-  <details class="tbl">
-    <summary>Траєкторії інших класів<span class="mbtn"><span class="o">Розгорнути</span><span class="c">Згорнути</span><i aria-hidden="true">+</i></span></summary>
-    <div class="traj">
-      <div class="tr"><b>5-А → 8-А · математика · 13–15 учнів</b><span class="seq">46,2% → 50,0% → 60,0% → 40,0%</span><span class="note">Початковий рівень — 0 усі чотири роки.</span></div>
-      <div class="tr"><b>7-А → 8-А · фізика · 15 учнів</b><span class="seq">80,0% → 60,0%</span><span class="note">Високий рівень зріс: 2 → 3 учні.</span></div>
-      <div class="tr"><b>7-А → 8-А → 9-А · фізика · 10 учнів</b><span class="seq">50,0% → 100% → 40,0%</span><span class="note">У 8 класі всі десятеро мали високий або достатній рівень.</span></div>
-      <div class="tr"><b>7-Б → 8-Б · 18 учнів</b><span class="seq">математика 38,9% → 16,7% · фізика 66,7% → 27,8%</span><span class="note">Найбільший спад 2025–26; початкового рівня немає. Клас у фокусі на цей рік.</span></div>
-      <p class="sub">Частка високого й достатнього рівня за роками.</p>
-    </div>
-  </details>
-
-  <details class="tbl">
-    <summary>Усі групи й предмети зі звітів<span class="mbtn"><span class="o">Розгорнути</span><span class="c">Згорнути</span><i aria-hidden="true">+</i></span></summary>
-    <div class="tablewrap"><table><thead><tr><th>Клас</th><th>Предмет</th><th class="n">Учнів</th><th class="n">Високий</th><th class="n">Достатній</th><th class="n">Середній</th><th class="n">Початковий</th></tr></thead><tbody><tr class="yr"><td colspan="7">2022–23</td></tr><tr><td>5-А</td><td>Математика</td><td class="n">13</td><td class="n">2</td><td class="n">4</td><td class="n">7</td><td class="n">0</td></tr><tr><td>7-А</td><td>Алгебра</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">10</td></tr><tr><td>7-А</td><td>Геометрія</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">5</td><td class="n">9</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">18</td><td class="n">0</td><td class="n">3</td><td class="n">6</td><td class="n">9</td></tr><tr class="yr"><td colspan="7">2023–24</td></tr><tr><td>6-А</td><td>Математика</td><td class="n">14</td><td class="n">2</td><td class="n">5</td><td class="n">7</td><td class="n">0</td></tr><tr><td>7-А</td><td>Алгебра</td><td class="n">10</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">1</td></tr><tr><td>7-А</td><td>Геометрія</td><td class="n">10</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">0</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">10</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">0</td></tr><tr><td>8-А</td><td>Алгебра</td><td class="n">18</td><td class="n">0</td><td class="n">5</td><td class="n">13</td><td class="n">0</td></tr><tr><td>8-А</td><td>Геометрія</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">13</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">12</td><td class="n">0</td></tr><tr class="yr"><td colspan="7">2024–25</td></tr><tr><td>7-А</td><td>Математика</td><td class="n">15</td><td class="n">2</td><td class="n">7</td><td class="n">6</td><td class="n">0</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">15</td><td class="n">2</td><td class="n">10</td><td class="n">3</td><td class="n">0</td></tr><tr><td>7-Б</td><td>Математика</td><td class="n">18</td><td class="n">1</td><td class="n">6</td><td class="n">11</td><td class="n">0</td></tr><tr><td>7-Б</td><td>Фізика</td><td class="n">18</td><td class="n">3</td><td class="n">9</td><td class="n">6</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">10</td><td class="n">3</td><td class="n">7</td><td class="n">0</td><td class="n">0</td></tr><tr><td>9-А</td><td>Алгебра</td><td class="n">18</td><td class="n">2</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr><tr><td>9-А</td><td>Геометрія</td><td class="n">18</td><td class="n">2</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr><tr><td>9-А</td><td>Фізика</td><td class="n">18</td><td class="n">4</td><td class="n">7</td><td class="n">7</td><td class="n">0</td></tr><tr class="yr"><td colspan="7">2025–26</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">16</td><td class="n">4</td><td class="n">2</td><td class="n">10</td><td class="n">0</td></tr><tr><td>8-А</td><td>Математика</td><td class="n">15</td><td class="n">2</td><td class="n">4</td><td class="n">9</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">15</td><td class="n">3</td><td class="n">6</td><td class="n">6</td><td class="n">0</td></tr><tr><td>8-Б</td><td>Математика</td><td class="n">18</td><td class="n">0</td><td class="n">3</td><td class="n">15</td><td class="n">0</td></tr><tr><td>8-Б</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">13</td><td class="n">0</td></tr><tr><td>9-А</td><td>Фізика</td><td class="n">10</td><td class="n">2</td><td class="n">2</td><td class="n">6</td><td class="n">0</td></tr><tr><td>10-А</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">12</td><td class="n">0</td></tr></tbody></table></div>
-    <p class="cnote">Одне оцінювання — один учень з одного предмета. У звітах 2023–24 і 2025–26 для 2 і 1 оцінювання рівень не вказано.</p>
-  </details>
+    <button type="button" class="jr-open" data-jr="0"><span class="jr-mini" aria-hidden="true"><span class="m-back"></span><span class="m-paper"></span><span class="m-front"><span class="m-lab"><b>Класний журнал</b><i>мої класи, 2022–26</i></span></span></span><span class="jr-cta">Погортати журнал</span></button>
   </div>
 </section>
 
@@ -577,6 +689,30 @@ footer nav a:hover{background:var(--sun)}
   </nav>
 </div></footer>
 
+<dialog class="jr" id="jr" aria-label="Класний журнал дослідження"><div class="jr-in">
+<div class="jr-bar"><div><button type="button" class="jr-toc" aria-label="Зміст журналу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Зміст</span></button></div>
+<div><button type="button" class="jr-prev" aria-label="Попередня сторінка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Назад</span></button><span class="jr-num" aria-live="polite"></span><button type="button" class="jr-next" aria-label="Наступна сторінка"><span>Далі</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div><button type="button" class="jr-fs" aria-label="На весь екран" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>На весь екран</span></button><button type="button" class="jr-x" aria-label="Закрити журнал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Закрити</span></button></div></div>
+<div class="jr-stage"><div class="jr-book"><div class="jr-board l"></div><div class="jr-board r"></div><div class="jr-tabs"><button type="button" data-go="3" style="--c:#BFE3CC">Рівні</button><button type="button" data-go="7" style="--c:#FFDF8A">Зміни</button><button type="button" data-go="9" style="--c:#BBDDF2">Предмети</button><button type="button" data-go="10" style="--c:#FFC9B5">Класи</button><button type="button" data-go="12" style="--c:#D9CCF3">Висновок</button><button type="button" data-go="13" style="--c:#F7C3D0">Додаток</button></div>
+<article class="pg r cov" aria-label="Обкладинка"><div class="j-cov"><div class="j-lab"><h3>Класний журнал</h3><dl><div><dt>Класи</dt><dd>мої, з 5-го по 10-й</dd></div><div><dt>Предмети</dt><dd>фізика, математика</dd></div><div><dt>Роки</dt><dd>2022–2026</dd></div><div><dt>Вчитель</dt><dd>Алла Сіянко</dd></div></dl><span class="j-tap">Натисніть, щоб відкрити</span></div></div></article>
+<article class="pg l" aria-label="Сторінка 1"><div class="j-p"><div class="j-h"><h3>Зміст</h3><p>Гортайте стрілками або натисніть потрібний рядок</p></div><div class="j-b top"><ol class="j-toc"><li><button type="button" data-go="2">Як читати журнал<b>2</b></button></li><li><button type="button" data-go="3">Рівні за чотири роки<b>3</b></button></li><li><button type="button" data-go="7">Що змінилося<b>7</b></button></li><li><button type="button" data-go="8">Один клас, 18 учнів<b>8</b></button></li><li><button type="button" data-go="9">Фізика й математика<b>9</b></button></li><li><button type="button" data-go="10">7-А → 10-А: три предмети<b>10</b></button></li><li><button type="button" data-go="11">Інші класи<b>11</b></button></li><li><button type="button" data-go="12">Висновок<b>12</b></button></li><li><button type="button" data-go="13">Додаток: усі групи<b>13</b></button></li></ol></div><div class="j-f">1</div></div></article>
+<article class="pg r" aria-label="Сторінка 2"><div class="j-p"><div class="j-h"><h3>Як читати <em>журнал</em></h3><p>Чотири кольори — чотири рівні навчальних досягнень</p></div><div class="j-b "><ul class="j-key"><li class="h"><i></i>Високий</li><li class="s"><i></i>Достатній</li><li class="m"><i></i>Середній</li><li class="i"><i></i>Початковий</li><li class="u"><i></i>Рівень у звіті не вказано</li></ul><p>На наступних сторінках кожна клітинка — одна зі 100 оцінок. Одне оцінювання — один учень з одного предмета.</p><p class="j-hand">Стежте за червоними клітинками.</p></div><div class="j-f">2</div></div></article>
+<article class="pg l" aria-label="Сторінка 3"><div class="j-p"><div class="j-h"><h3>2022–23<em>, старт</em></h3><p>З кожних 100 оцінок (усього оцінювань: 67)</p></div><div class="j-b "><div class="j-wfs"><div class="j-wf" role="img" aria-label="2022–23, з 100 оцінок: Високий 3; Достатній 22; Середній 33; Початковий 42"><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i></div><div class="j-mini"><span class="h"><i></i>високий 3</span><span class="s"><i></i>достатній 22</span><span class="m"><i></i>середній 33</span><span class="i"><i></i>початковий 42</span></div></div></div><div class="j-f">3</div></div></article>
+<article class="pg r" aria-label="Сторінка 4"><div class="j-p"><div class="j-h"><h3>2023–24<em></em></h3><p>З кожних 100 оцінок (усього оцінювань: 98)</p></div><div class="j-b "><div class="j-wfs"><div class="j-wf" role="img" aria-label="2023–24, з 100 оцінок: Високий 11; Достатній 26; Середній 60; Початковий 1; без оцінки 2"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="u"></i><i class="u"></i></div><div class="j-mini"><span class="h"><i></i>високий 11</span><span class="s"><i></i>достатній 26</span><span class="m"><i></i>середній 60</span><span class="i"><i></i>початковий 1</span><span class="u"><i></i>без оцінки 2</span></div></div></div><div class="j-f">4</div></div></article>
+<article class="pg l" aria-label="Сторінка 5"><div class="j-p"><div class="j-h"><h3>2024–25<em></em></h3><p>З кожних 100 оцінок (усього оцінювань: 130)</p></div><div class="j-b "><div class="j-wfs"><div class="j-wf" role="img" aria-label="2024–25, з 100 оцінок: Високий 15; Достатній 43; Середній 42"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><div class="j-mini"><span class="h"><i></i>високий 15</span><span class="s"><i></i>достатній 43</span><span class="m"><i></i>середній 42</span><span class="i"><i></i>початковий 0</span></div></div></div><div class="j-f">5</div></div></article>
+<article class="pg r" aria-label="Сторінка 6"><div class="j-p"><div class="j-h"><h3>2025–26<em></em></h3><p>З кожних 100 оцінок (усього оцінювань: 110)</p></div><div class="j-b "><div class="j-wfs"><div class="j-wf" role="img" aria-label="2025–26, з 100 оцінок: Високий 12; Достатній 23; Середній 64; без оцінки 1"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div><div class="j-mini"><span class="h"><i></i>високий 12</span><span class="s"><i></i>достатній 23</span><span class="m"><i></i>середній 64</span><span class="i"><i></i>початковий 0</span><span class="u"><i></i>без оцінки 1</span></div></div></div><div class="j-f">6</div></div></article>
+<article class="pg l" aria-label="Сторінка 7"><div class="j-p"><div class="j-h"><h3>Що <em>змінилося</em></h3><p>З кожних 100 оцінок, від 2022–23 до 2025–26</p></div><div class="j-b "><div class="j-fx" style="--c:#C9355A"><b>42 → 0</b><span>початковий рівень<small>з третього року — жодної такої оцінки</small></span></div><div class="j-fx" style="--c:#127A61"><b>3 → 12</b><span>високий рівень<small>високих оцінок у 4 рази більше</small></span></div><div class="j-fx" style="--c:#8A6100"><b>64</b><span>середній рівень — наш резерв<small>наступний крок: із середнього в достатній</small></span></div></div><div class="j-f">7</div></div></article>
+<article class="pg r" aria-label="Сторінка 8"><div class="j-p"><div class="j-h"><h3>Один клас, <em>18 учнів</em></h3><p>Фізика, 7-А → 10-А. Кожен кружечок — один учень</p></div><div class="j-b "><div class="j-kid"><b>7 клас<small>2022–23</small></b><div role="img" aria-label="7 клас, 18 учнів: Достатній 3; Середній 6; Початковий 9"><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i></div></div><div class="j-kid"><b>8 клас<small>2023–24</small></b><div role="img" aria-label="8 клас, 18 учнів: Високий 1; Достатній 4; Середній 12; без оцінки 1"><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div></div><div class="j-kid"><b>9 клас<small>2024–25</small></b><div role="img" aria-label="9 клас, 18 учнів: Високий 4; Достатній 7; Середній 7"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div></div><div class="j-kid"><b>10 клас<small>2025–26</small></b><div role="img" aria-label="10 клас, 18 учнів: Високий 1; Достатній 4; Середній 12; без оцінки 1"><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="u"></i></div></div><p><b>Високий або достатній рівень:</b> 3 учні у 7 класі, 5 у 8-му, 11 у 9-му, 5 у 10-му.</p><div class="j-mini"><span class="h"><i></i>високий</span><span class="s"><i></i>достатній</span><span class="m"><i></i>середній</span><span class="i"><i></i>початковий</span><span class="u"><i></i>без оцінки</span></div></div><div class="j-f">8</div></div></article>
+<article class="pg l" aria-label="Сторінка 9"><div class="j-p"><div class="j-h"><h3>Фізика <em>й математика</em></h3><p>Частка високого й достатнього рівня</p></div><div class="j-b "><div class="j-ba"><b>Фізика</b><div class="j-ln"><span>2022–23</span><i><u style="width:16.7%;--c:#2E86BC;background:#2E86BC"></u></i><em>16,7 %</em></div><div class="j-ln"><span>2023–24</span><i><u style="width:35.7%;--c:#2E86BC;background:#2E86BC"></u></i><em>35,7 %</em></div><div class="j-ln"><span>2024–25</span><i><u style="width:73.8%;--c:#2E86BC;background:#2E86BC"></u></i><em>73,8 %</em></div><div class="j-ln"><span>2025–26</span><i><u style="width:37.7%;--c:#2E86BC;background:#2E86BC"></u></i><em>37,7 %</em></div></div><div class="j-ba"><b>Математика</b><div class="j-ln"><span>2022–23</span><i><u style="width:28.6%;--c:#D9822B;background:#D9822B"></u></i><em>28,6 %</em></div><div class="j-ln"><span>2023–24</span><i><u style="width:37.1%;--c:#D9822B;background:#D9822B"></u></i><em>37,1 %</em></div><div class="j-ln"><span>2024–25</span><i><u style="width:43.5%;--c:#D9822B;background:#D9822B"></u></i><em>43,5 %</em></div><div class="j-ln"><span>2025–26</span><i><u style="width:27.3%;--c:#D9822B;background:#D9822B"></u></i><em>27,3 %</em></div></div><p class="j-sm">Пік — 2024–25. У 2025–26 класи перейшли на новий етап (10-А, 8-А, 8-Б), але на початковий рівень не опустився ніхто.</p></div><div class="j-f">9</div></div></article>
+<article class="pg r" aria-label="Сторінка 10"><div class="j-p"><div class="j-h"><h3>7-А → 10-А: <em>три предмети</em></h3><p>Частка високого й достатнього рівня, 18 учнів</p></div><div class="j-b "><table class="j-t"><thead><tr><th>Предмет</th><th class="n">7-А<br>2022–23</th><th class="n">8-А<br>2023–24</th><th class="n">9-А<br>2024–25</th><th class="n">10-А<br>2025–26</th></tr></thead><tbody><tr><td rowspan="2"><b>Фізика</b></td><td class="n w">16,7%</td><td class="n w">27,8%</td><td class="n w">61,1%</td><td class="n w">27,8%</td></tr><tr><td class="n j-sm">поч. 50,0%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">поч. 0%</td></tr><tr><td rowspan="2"><b>Алгебра</b></td><td class="n w">22,2%</td><td class="n w">27,8%</td><td class="n w">38,9%</td><td class="n w">—</td></tr><tr><td class="n j-sm">поч. 55,6%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">не викладаю</td></tr><tr><td rowspan="2"><b>Геометрія</b></td><td class="n w">22,2%</td><td class="n w">22,2%</td><td class="n w">38,9%</td><td class="n w">—</td></tr><tr><td class="n j-sm">поч. 50,0%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">поч. 0%</td><td class="n j-sm">не викладаю</td></tr></tbody></table><p>На старті з фізики половина класу (9 з 18) була на початковому рівні. У 9 класі високий і достатній мали 61,1 % — майже вчетверо більше.</p><p class="j-sm">Менші числа — частка початкового рівня. У 10 класі я викладаю лише фізику.</p></div><div class="j-f">10</div></div></article>
+<article class="pg l" aria-label="Сторінка 11"><div class="j-p"><div class="j-h"><h3>Інші <em>класи</em></h3><p>Частка високого й достатнього рівня за роками</p></div><div class="j-b "><table class="j-t"><tbody><tr><td><b>5-А → 8-А · математика · 13–15 учнів</b><br><span class="w">46,2 % → 50,0 % → 60,0 % → 40,0 %</span><br><span class="j-sm">Початковий рівень — 0 усі чотири роки.</span></td></tr><tr><td><b>7-А → 8-А · фізика · 15 учнів</b><br><span class="w">80,0 % → 60,0 %</span><br><span class="j-sm">Високий рівень зріс: 2 → 3 учні.</span></td></tr><tr><td><b>7-А → 8-А → 9-А · фізика · 10 учнів</b><br><span class="w">50,0 % → 100 % → 40,0 %</span><br><span class="j-sm">У 8 класі всі десятеро мали високий або достатній рівень.</span></td></tr><tr><td><b>7-Б → 8-Б · 18 учнів</b><br><span class="w">математика 38,9 % → 16,7 % · фізика 66,7 % → 27,8 %</span><br><span class="j-sm">Найбільший спад 2025–26; початкового рівня немає. Клас у фокусі на цей рік.</span></td></tr></tbody></table></div><div class="j-f">11</div></div></article>
+<article class="pg r" aria-label="Сторінка 12"><div class="j-p"><div class="j-h"><h3>Висновок</h3></div><div class="j-b "><p class="j-hand">Позитивні зміни — результат регулярної діагностики освітніх втрат і вчасного моніторингу.</p><p class="j-note">Я ще на старті бачу навчальні потреби кожного, адаптую навчання під конкретний клас — і жоден учень не губиться.</p><p class="j-note"><b>Наступний крок:</b> діагностика на початку кожного переходу, у 8 і 10 класі.</p></div><div class="j-f">12</div></div></article>
+<article class="pg l" aria-label="Сторінка 13"><div class="j-p"><div class="j-h"><h3>Додаток: <em>усі групи</em></h3><p>Кількість учнів за рівнями, зі звітів</p></div><div class="j-b top"><table class="j-t tight"><thead><tr><th>Клас</th><th>Предмет</th><th class="n">Учнів</th><th class="n">Вис.</th><th class="n">Дост.</th><th class="n">Сер.</th><th class="n">Поч.</th></tr></thead><tbody><tr class="yr"><td colspan="7">2022–23</td></tr><tr><td>5-А</td><td>Математика</td><td class="n">13</td><td class="n">2</td><td class="n">4</td><td class="n">7</td><td class="n">0</td></tr><tr><td>7-А</td><td>Алгебра</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">10</td></tr><tr><td>7-А</td><td>Геометрія</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">5</td><td class="n">9</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">18</td><td class="n">0</td><td class="n">3</td><td class="n">6</td><td class="n">9</td></tr><tr class="yr"><td colspan="7">2023–24</td></tr><tr><td>6-А</td><td>Математика</td><td class="n">14</td><td class="n">2</td><td class="n">5</td><td class="n">7</td><td class="n">0</td></tr><tr><td>7-А</td><td>Алгебра</td><td class="n">10</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">1</td></tr><tr><td>7-А</td><td>Геометрія</td><td class="n">10</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">0</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">10</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">0</td></tr><tr><td>8-А</td><td>Алгебра</td><td class="n">18</td><td class="n">0</td><td class="n">5</td><td class="n">13</td><td class="n">0</td></tr><tr><td>8-А</td><td>Геометрія</td><td class="n">18</td><td class="n">0</td><td class="n">4</td><td class="n">13</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">12</td><td class="n">0</td></tr></tbody></table></div><div class="j-f">13</div></div></article>
+<article class="pg r" aria-label="Сторінка 14"><div class="j-p"><div class="j-h"><h3>Додаток: <em>усі групи</em></h3><p>Продовження</p></div><div class="j-b top"><table class="j-t tight"><thead><tr><th>Клас</th><th>Предмет</th><th class="n">Учнів</th><th class="n">Вис.</th><th class="n">Дост.</th><th class="n">Сер.</th><th class="n">Поч.</th></tr></thead><tbody><tr class="yr"><td colspan="7">2024–25</td></tr><tr><td>7-А</td><td>Математика</td><td class="n">15</td><td class="n">2</td><td class="n">7</td><td class="n">6</td><td class="n">0</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">15</td><td class="n">2</td><td class="n">10</td><td class="n">3</td><td class="n">0</td></tr><tr><td>7-Б</td><td>Математика</td><td class="n">18</td><td class="n">1</td><td class="n">6</td><td class="n">11</td><td class="n">0</td></tr><tr><td>7-Б</td><td>Фізика</td><td class="n">18</td><td class="n">3</td><td class="n">9</td><td class="n">6</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">10</td><td class="n">3</td><td class="n">7</td><td class="n">0</td><td class="n">0</td></tr><tr><td>9-А</td><td>Алгебра</td><td class="n">18</td><td class="n">2</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr><tr><td>9-А</td><td>Геометрія</td><td class="n">18</td><td class="n">2</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr><tr><td>9-А</td><td>Фізика</td><td class="n">18</td><td class="n">4</td><td class="n">7</td><td class="n">7</td><td class="n">0</td></tr><tr class="yr"><td colspan="7">2025–26</td></tr><tr><td>7-А</td><td>Фізика</td><td class="n">16</td><td class="n">4</td><td class="n">2</td><td class="n">10</td><td class="n">0</td></tr><tr><td>8-А</td><td>Математика</td><td class="n">15</td><td class="n">2</td><td class="n">4</td><td class="n">9</td><td class="n">0</td></tr><tr><td>8-А</td><td>Фізика</td><td class="n">15</td><td class="n">3</td><td class="n">6</td><td class="n">6</td><td class="n">0</td></tr><tr><td>8-Б</td><td>Математика</td><td class="n">18</td><td class="n">0</td><td class="n">3</td><td class="n">15</td><td class="n">0</td></tr><tr><td>8-Б</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">13</td><td class="n">0</td></tr><tr><td>9-А</td><td>Фізика</td><td class="n">10</td><td class="n">2</td><td class="n">2</td><td class="n">6</td><td class="n">0</td></tr><tr><td>10-А</td><td>Фізика</td><td class="n">18</td><td class="n">1</td><td class="n">4</td><td class="n">12</td><td class="n">0</td></tr></tbody></table><p class="j-sm">У звітах 2023–24 і 2025–26 для 2 і 1 оцінювання рівень не вказано.</p></div><div class="j-f">14</div></div></article>
+<article class="pg l cov" aria-label="Обкладинка"><div class="j-cov"><div class="j-end"><p>Дякую, що погортали!</p><button type="button" data-go="0">На початок журналу</button><button type="button" data-close>Закрити журнал</button></div></div></article>
+</div></div></div></dialog>
+
+
 <script>
 (function(){
   var b=document.getElementById('vbtn'),v=document.getElementById('vid');
@@ -588,6 +724,87 @@ footer nav a:hover{background:var(--sun)}
   v.addEventListener('play',function(){on(true)});
   v.addEventListener('pause',function(){on(false)});
   v.addEventListener('ended',function(){on(false)});
+})();
+</script>
+<script id="jr-js">
+/* Класний журнал: гортання сторінок. Стрілки ← →, клік по сторінці, свайп, Esc — закрити. */
+(function(){
+ var D=document.getElementById('jr');if(!D||!D.showModal)return;
+ var $=function(s){return D.querySelector(s)},all=function(s){return [].slice.call(D.querySelectorAll(s))};
+ var box=$('.jr-in'),stage=$('.jr-stage'),book=$('.jr-book'),pages=all('.pg'),N=pages.length,LAST=N-1;
+ var prev=$('.jr-prev'),next=$('.jr-next'),num=$('.jr-num'),fs=$('.jr-fs'),tabs=all('.jr-tabs button');
+ var PW=640,PH=600,p=0,solo=false,pw=PW,timer=0,opener=null;
+ var calm=matchMedia('(prefers-reduced-motion:reduce)');
+ function leaf(x){return (x+1)>>1}                       /* скільки аркушів перегорнуто */
+ function shown(){if(solo)return [p];var c=leaf(p);return [2*c-1,2*c].filter(function(k){return k>=0&&k<N})}
+ function put(anim){
+  var c=leaf(p),sh=shown(),on=pages.map(function(e){return e.classList.contains('vis')});
+  clearTimeout(timer);
+  var moved=[];
+  pages.forEach(function(e,k){
+   var i=k>>1,t,z,o=1;
+   if(solo){t=k<p?-115:0;z=N-k;o=k<p?0:1}
+   else if(k%2){t=i<c?0:180;z=i+1}
+   else{t=i<c?-180:0;z=N-i}
+   if(e._t!==undefined&&e._t!==t)moved.push(e);
+   e._n=t;e.style.zIndex=z;e.style.opacity=o;
+  });
+  var fwd=moved.length&&moved[0]._n<moved[0]._t,leaves=moved.map(function(e){return solo?pages.indexOf(e):pages.indexOf(e)>>1});
+  var lo=Math.min.apply(null,leaves),hi=Math.max.apply(null,leaves),step=moved.length?Math.min(70,320/(hi-lo+1)):0;
+    pages.forEach(function(e,k){
+   var m=moved.indexOf(e),q=m<0?0:(fwd?leaves[m]-lo:hi-leaves[m])*step;
+   e.style.transitionDelay=q+'ms';e.style.transitionDuration=anim?'':'0s';
+   e._t=e._n;e.style.transform='perspective(2600px) rotateY('+e._n+'deg)';
+   var now=sh.indexOf(k)>=0;
+   e.classList.toggle('vis',now||(anim&&(on[k]||m>=0)));
+   e.inert=!now;
+  });
+  function tidy(){pages.forEach(function(e,k){e.classList.toggle('vis',sh.indexOf(k)>=0)})}
+  if(anim)timer=setTimeout(tidy,1250);else tidy();
+  var start=p===0,end=solo?p===LAST:c===N/2;
+  book.classList.toggle('at-start',start);book.classList.toggle('at-end',end);
+  book.style.setProperty('--shift',solo?'0px':start?-pw/2+'px':end?pw/2+'px':'0px');
+  var fa=document.activeElement;prev.disabled=start;next.disabled=end;
+  if(end&&fa===next)prev.focus({preventScroll:true});if(start&&fa===prev)next.focus({preventScroll:true});
+  num.textContent=start?'Обкладинка':end?'Кінець':solo?p+' з '+(N-2):'Стор. '+sh[0]+'–'+sh[1]+' з '+(N-2);
+  var act=-1,top=sh[sh.length-1];tabs.forEach(function(b,i){if(+b.dataset.go<=top&&!start)act=i});
+  tabs.forEach(function(b,i){b.classList.toggle('on',i===act)});
+ }
+ function go(x){x=Math.max(0,Math.min(LAST,x));if(solo?x===p:leaf(x)===leaf(p)){p=x;return}p=x;if(solo)pages[p].scrollTop=0;put(true)}
+ function turn(d){go(solo?p+d:d>0?2*leaf(p)+1:2*leaf(p)-2)}
+ function fit(){
+  var W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  var s=Math.min((W-116)/(2*PW+20),(H-30)/(PH+18),1.7);
+  solo=W<820||s<.56;pw=solo?Math.min(W-20,PW):PW;
+  book.classList.toggle('solo',solo);
+  book.style.setProperty('--pw',pw+'px');book.style.setProperty('--ph',(solo?H-22:PH)+'px');book.style.setProperty('--s',solo?1:s);
+  put(false);
+ }
+ [].forEach.call(document.querySelectorAll('[data-jr]'),function(b){b.addEventListener('click',function(e){e.preventDefault();opener=b;
+  D.showModal();document.documentElement.classList.add('jr-lock');p=+b.dataset.jr||0;fit();next.focus({preventScroll:true})})});
+ function close(){if(document.fullscreenElement)document.exitFullscreen();D.close()}
+ D.addEventListener('close',function(){document.documentElement.classList.remove('jr-lock');if(opener)opener.focus({preventScroll:true})});
+ $('.jr-x').onclick=close;$('.jr-toc').onclick=function(){go(1)};
+ prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
+ all('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();go(+b.dataset.go)})});
+ all('[data-close]').forEach(function(b){b.onclick=close});
+ book.addEventListener('click',function(e){
+  if(e.target.closest('button,a')||String(getSelection()))return;
+  var g=e.target.closest('.pg');if(!g)return;var k=pages.indexOf(g);
+  if(solo){if(k===0)turn(1);return}
+  turn(k%2?-1:1);
+ });
+ document.addEventListener('keydown',function(e){
+  if(!D.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key;if(k==='ArrowRight'||k==='PageDown')turn(1);else if(k==='ArrowLeft'||k==='PageUp')turn(-1);
+  else if(k==='Home')go(0);else if(k==='End')go(LAST);else return;e.preventDefault()});
+ var tx=0,ty=0;
+ stage.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:NaN;ty=e.touches[0].clientY},{passive:true});
+ stage.addEventListener('touchend',function(e){var a=e.changedTouches[0].clientX-tx,b=e.changedTouches[0].clientY-ty;if(Math.abs(a)>50&&Math.abs(a)>2*Math.abs(b))turn(a<0?1:-1)},{passive:true});
+ if(document.fullscreenEnabled&&box.requestFullscreen){fs.hidden=false;
+  fs.onclick=function(){document.fullscreenElement?document.exitFullscreen():box.requestFullscreen().catch(function(){fs.hidden=true})};
+  document.addEventListener('fullscreenchange',function(){var f=!!document.fullscreenElement;fs.querySelector('span').textContent=f?'Зменшити':'На весь екран';fs.setAttribute('aria-label',f?'Зменшити':'На весь екран')})}
+ if('ResizeObserver' in window)new ResizeObserver(function(){if(D.open)fit()}).observe(stage);else addEventListener('resize',function(){if(D.open)fit()});
 })();
 </script>
 <script src="https://a64151368-dot.github.io/Website-27/kit.js" defer></script>
